@@ -722,12 +722,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 /* ---------- Herramientas de medición ---------- */
 .mapctl button.mz-on,.mapctl button.mz-on:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.mzb{position:absolute;z-index:665;left:220px;top:60px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-2);padding:6px 8px;max-width:calc(100% - 290px);flex-wrap:wrap}
+.mzb{position:absolute;z-index:665;left:220px;top:60px;display:flex;flex-direction:column;align-items:stretch;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-2);padding:5px 6px;max-width:calc(100% - 290px);flex-wrap:wrap}
+.mzrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mzh{border-top:1px solid var(--line);padding:6px 4px 1px;font-size:12.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mzh[hidden]{display:none}
+.mzh kbd{background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:0 5px;font:inherit;font-weight:700;color:var(--ink)}
+.mzh .sep{opacity:.35}
+.mzh button{border:0;border-radius:7px;padding:3px 10px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff;font-size:12.5px;margin-left:auto}
 .mzb .mzt{display:flex;gap:4px;flex-wrap:wrap}
-.mzb .mzt button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--ink);white-space:nowrap}
-.mzb .mzt button svg{width:16px;height:16px}
+.mzb .mzt button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 8px;font-size:12.5px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.mzb .mzt button svg{width:15px;height:15px}
 .mzb .mzt button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.mzb .mzr{display:flex;align-items:center;gap:8px;border-left:1px solid var(--line);padding-left:8px}
+.mzb .mzr{display:flex;align-items:center;gap:6px;border-left:1px solid var(--line);padding-left:6px}
 .mzseg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .mzseg button{border:0;background:var(--panel);padding:3px 9px;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--ink)}
 .mzseg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
@@ -736,6 +742,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .mzx{border:0;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}
 .mapcard.measuring .leaflet-overlay-pane,.mapcard.measuring .leaflet-overlay-pane *,.mapcard.measuring .leaflet-marker-pane *{pointer-events:none!important}
 .mapcard.measuring #map{cursor:crosshair}
+.mapcard.svpick #map{cursor:crosshair}
+.mapcard.svpick .leaflet-interactive{cursor:pointer}
 .mzhint{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;z-index:665;background:rgba(16,33,58,.93);color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;display:flex;gap:12px;align-items:center;white-space:nowrap;box-shadow:var(--shadow-2);max-width:calc(100% - 24px);overflow:hidden}
 .mzhint kbd{background:rgba(255,255,255,.17);border-radius:4px;padding:0 5px;font:inherit;font-weight:700}
 .mzhint .sep{opacity:.35}
@@ -801,6 +809,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mzc,.mzpan{left:10px;right:10px;width:auto;top:auto;bottom:10px;max-height:60%}
   .mzhint{bottom:12px;font-size:12px}
   .mzhint .hk{display:none}
+  .mzh .hk{display:none}
 }
 
 </style>
@@ -1782,7 +1791,7 @@ const colorOf = (o, k=state.colorBy) => k==='dx' ? DXC[o.dx] : k==='est' ? estCo
 const colorOfVal = (k, v) => k==='dx' ? DXC[v] : k==='est' ? estColor(v) : palette[(domains[k] && domains[k].slot[v]) || 0];
 
 /* ---------- Mapa ---------- */
-const map = L.map('map', {preferCanvas:true, zoomControl:false, minZoom:4, maxZoom:20, attributionControl:true}).setView([-12.07,-77.0], 11);
+const map = L.map('map', {preferCanvas:true, zoomControl:false, minZoom:4, maxZoom:24, zoomSnap:0.5, zoomDelta:0.5, wheelPxPerZoomLevel:90, attributionControl:true}).setView([-12.07,-77.0], 11);
 map.attributionControl.setPosition('bottomleft');
 L.control.scale({position:'bottomleft', imperial:false}).addTo(map);
 const canvas = L.canvas({padding:.5, tolerance:6});
@@ -1808,15 +1817,15 @@ async function gSession(id, body){
   if(!r.ok){ let m=''; try{ m = (await r.json()).error.message; }catch(e){} throw new Error(m || ('Google respondió '+r.status)); }
   const j = await r.json(); gSessions[id] = {key, token:j.session, exp:+j.expiry||0}; return gSessions[id];
 }
-const gTiles = (s, opts) => L.tileLayer('https://tile.googleapis.com/v1/2dtiles/{z}/{x}/{y}?session='+s.token+'&key='+encodeURIComponent(s.key), Object.assign({maxZoom:21, attribution:'Datos del mapa &copy;2026 Google'}, opts));
+const gTiles = (s, opts) => L.tileLayer('https://tile.googleapis.com/v1/2dtiles/{z}/{x}/{y}?session='+s.token+'&key='+encodeURIComponent(s.key), Object.assign({maxZoom:24, attribution:'Datos del mapa &copy;2026 Google'}, opts));
 const baseDefs = {
   gmap: async () => [gTiles(await gSession('road', {mapType:'roadmap'}), {maxNativeZoom:21})],
   gsat: async () => [gTiles(await gSession('sat', {mapType:'satellite', layerTypes:['layerRoadmap']}), {maxNativeZoom:20})],
-  map: () => [L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(isDark()?'dark_all':'rastertiles/voyager')+'/{z}/{x}/{y}{r}.png', {subdomains:'abcd', maxZoom:20, attribution:attrCarto})],
-  sat: () => [L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:19, attribution:attrEsri})],
-  hyb: () => [L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:19, attribution:attrEsri}),
-              L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:19}),
-              L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:19})],
+  map: () => [L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(isDark()?'dark_all':'rastertiles/voyager')+'/{z}/{x}/{y}{r}.png', {subdomains:'abcd', maxZoom:24, maxNativeZoom:20, attribution:attrCarto})],
+  sat: () => [L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:24, maxNativeZoom:19, attribution:attrEsri})],
+  hyb: () => [L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:24, maxNativeZoom:19, attribution:attrEsri}),
+              L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {maxZoom:24, maxNativeZoom:19}),
+              L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom:24, maxNativeZoom:19})],
   vec: () => []
 };
 let base = 'hyb', baseLayers = [], tilesWork = null;
@@ -1824,7 +1833,7 @@ const NO_TILES = 'Esta vista no permite cargar mapas externos (Google, satélite
 function setBase(b, auto){
   if((b==='gmap'||b==='gsat') && !gKey()){ openGKey(b); return; }
   base = b; baseLayers.forEach(l=>map.removeLayer(l)); baseLayers = [];
-  const mz = {gmap:21, gsat:20, map:20, sat:19, hyb:19, vec:20}[b] || 19; map.setMaxZoom(mz); if(map.getZoom()>mz) map.setZoom(mz);
+  const mz = 24; map.setMaxZoom(mz); if(map.getZoom()>mz) map.setZoom(mz);
   document.querySelectorAll('#baseSeg [data-base]').forEach(x=>x.setAttribute('aria-pressed', x.dataset.base===b));
   document.getElementById('map').classList.toggle('vector', b==='vec');
   const attach = ls => {
@@ -1908,20 +1917,20 @@ function styleDistricts(){
 let markers = new Map();
 const ptLayer = L.layerGroup().addTo(map);
 const idLabels = L.layerGroup();
-const radiusFor = z => z>=17?9 : z>=15?7 : z>=13?5.5 : z>=11?4.2 : 3.4;
+const radiusFor = z => z>=21?6 : z>=19?7 : z>=17?8 : z>=15?7 : z>=13?5.5 : z>=11?4.2 : 3.4;
 function buildMarkers(){
   ptLayer.clearLayers(); markers = new Map();
   const r = radiusFor(map.getZoom());
   DATA.forEach(o=>{
     const m = L.circleMarker([o.lat,o.lon], {renderer:canvas, radius:r, weight:1.5, color:cssVar('--ring'), fillColor:colorOf(o), fillOpacity:.95});
     m.bindTooltip(()=>'<span class="mono">'+esc(o.id)+'</span><br><b>'+esc(title(o.tip))+'</b> · '+esc(title(o.dd)), {className:'tip', direction:'top', offset:[0,-6]});
-    m.on('click', e=>{ L.DomEvent.stop(e); select(o.id); });
+    m.on('click', e=>{ L.DomEvent.stop(e); if($('.mapcard').classList.contains('svpick')){ window.open(svURL(o),'_blank','noopener'); $('#svBtn').click(); return; } select(o.id); });
     markers.set(o.id, m);
   });
 }
 function restyleMarkers(){
   const r = radiusFor(map.getZoom()), ring = cssVar('--ring');
-  markers.forEach((m,id)=>{ const o = byId.get(id); const s = id===state.sel; m.setStyle({fillColor:colorOf(o), color: s? cssVar('--ink') : ring, weight: s?3:1.5}); m.setRadius(s? r+4 : r); });
+  markers.forEach((m,id)=>{ const o = byId.get(id); const s = id===state.sel; m.setStyle({fillColor:colorOf(o), color: s? cssVar('--ink') : ring, weight: s?3:1.5}); m.setRadius(s? r+3 : r); });
 }
 map.on('zoomend', ()=>{ restyleMarkers(); styleDistricts(); updateIdLabels(); });
 
@@ -3330,7 +3339,7 @@ afterFilter.push(()=>{ const cur = [...state.chlz][0] || ''; document.querySelec
 $('#ly-pts').addEventListener('change', e=>{ e.target.checked ? ptLayer.addTo(map) : ptLayer.remove(); });
 
 /* Controles del mapa */
-$('#zIn').onclick = ()=>map.zoomIn(); $('#zOut').onclick = ()=>map.zoomOut();
+$('#zIn').onclick = ()=>map.zoomIn(1); $('#zOut').onclick = ()=>map.zoomOut(1);
 $('#zFull').onclick = ()=>{
   const el = document.getElementById('view-map');
   try{ if(document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen().catch(()=>toast('La pantalla completa no está disponible en esta vista.')); }catch(err){ toast('La pantalla completa no está disponible en esta vista.'); }
@@ -3898,7 +3907,7 @@ const MZ_I = {
   pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>', trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', tgt:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/>',
   dl:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>', ul:'<path d="M12 20V9M7 14l5-5 5 5M4 4h16"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', save:'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>'
 };
-const MZ_T = {dist:'Distancia', area:'Área', rad:'Radio', epe:'Entre EPE', eje:'Al eje de vía'};
+const MZ_T = {dist:'Distancia', area:'Área', rad:'Radio', epe:'Entre EPE', eje:'Al eje de vía'}, MZ_TS = {dist:'Distancia', area:'Área', rad:'Radio', epe:'Entre EPE', eje:'Al eje'};
 const mzSvg = (k, s) => '<svg viewBox="0 0 24 24"'+(s?' width="'+s+'" height="'+s+'"':'')+' fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+MZ_I[k]+'</svg>';
 const MZS = {open:false, mode:null, pts:[], a:null, b:null, cursor:null, unit:'m', list:[], res:null, edit:null, panel:false, filt:'', conf:null, color:MZ_COL[0]};
 try{ MZS.list = JSON.parse(localStorage.getItem(MZ_KEY)||'[]') || []; }catch(e){ MZS.list = []; }
@@ -3939,19 +3948,34 @@ function mzEpePair(a, b){
 function mzUI(){
   const card = $('.mapcard');
   let tb = $('#mzb');
-  if(!MZS.open){ if(tb) tb.remove(); $('#mzBtn') && $('#mzBtn').classList.remove('mz-on'); card.classList.remove('measuring'); mzHint(); return; }
+  if(!MZS.open){ if(tb) tb.remove(); $('#mapsearch').style.width=''; $('#mzBtn') && $('#mzBtn').classList.remove('mz-on'); card.classList.remove('measuring'); mzHint(); return; }
   if(!tb){ tb = document.createElement('div'); tb.id='mzb'; tb.className='mzb'; card.appendChild(tb); }
   $('#mzBtn').classList.add('mz-on');
-  tb.innerHTML = '<div class="mzt">'+Object.keys(MZ_T).map(k=>'<button type="button" data-mzmode="'+k+'" aria-pressed="'+(MZS.mode===k)+'" title="'+MZ_T[k]+'">'+mzSvg(k)+'<span>'+MZ_T[k]+'</span></button>').join('')+'</div>'+
+  tb.innerHTML = '<div class="mzt">'+Object.keys(MZ_T).map(k=>'<button type="button" data-mzmode="'+k+'" aria-pressed="'+(MZS.mode===k)+'" title="'+MZ_T[k]+'">'+mzSvg(k)+'<span>'+MZ_TS[k]+'</span></button>').join('')+'</div>'+
     '<div class="mzr"><span class="mzseg"><button type="button" data-mzunit="m" aria-pressed="'+(MZS.unit==='m')+'">m</button><button type="button" data-mzunit="km" aria-pressed="'+(MZS.unit==='km')+'">km</button></span>'+
     '<button type="button" class="mzlist" data-mzpanel>'+mzSvg('list')+'Mis mediciones ('+MZS.list.length+')</button><button type="button" class="mzx" data-mzclose aria-label="Cerrar herramientas de medición">×</button></div>';
+  tb.innerHTML = '<div class="mzrow">'+tb.innerHTML+'</div><div class="mzh" id="mzhint" hidden></div>';
   card.classList.toggle('measuring', !!MZS.mode);
-  mzHint();
+  mzHint(); mzPlace();
 }
+function mzPlace(){
+  const tb = $('#mzb'), card = $('.mapcard'), msEl = $('#mapsearch');
+  if(!tb || innerWidth<=860){ msEl.style.width=''; if(tb){ tb.style.top=tb.style.left=tb.style.maxWidth=''; } return; }
+  const fit = () => { const cr = card.getBoundingClientRect(), ms = msEl.getBoundingClientRect(), mt = $('.map-tools').getBoundingClientRect();
+    tb.style.maxWidth = 'none'; tb.style.left = (ms.right - cr.left + 8)+'px'; tb.style.top = '12px'; return tb.offsetWidth <= mt.left - ms.right - 16; };
+  msEl.style.width = '';
+  if(fit()) return;
+  msEl.style.width = '190px'; msEl.style.minWidth = '150px';
+  if(fit()) return;
+  msEl.style.width = ''; tb.style.top = '60px'; tb.style.left = '220px'; tb.style.maxWidth = 'calc(100% - 290px)';
+}
+addEventListener('resize', ()=>mzPlace());
+try{ new ResizeObserver(()=>mzPlace()).observe($('.mapcard')); }catch(e){}
 function mzHint(){
   let h = $('#mzhint'); const m = MZS.mode;
-  if(!MZS.open || !m || MZS.res){ if(h) h.remove(); return; }
-  if(!h){ h = document.createElement('div'); h.id='mzhint'; h.className='mzhint'; $('.mapcard').appendChild(h); }
+  if(!h) return;
+  if(!MZS.open || !m || MZS.res){ h.hidden = true; h.innerHTML = ''; return; }
+  h.hidden = false;
   const sep = '<span class="sep hk">|</span>';
   const T = {
     dist: '<span><kbd>Clic</kbd> agregar punto</span>'+sep+'<span class="hk"><kbd>Doble clic</kbd> terminar</span>'+sep+'<span class="hk"><kbd>Retroceso</kbd> quitar último</span>'+sep+'<span class="hk"><kbd>Esc</kbd> cancelar</span>'+(MZS.pts.length>1?'<button type="button" data-mzfin>Terminar</button>':''),
@@ -4229,6 +4253,36 @@ setupMz();
 ['fxv','mzb'].forEach(id=>{ const el = document.getElementById(id); if(el){ L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el); } });
 new MutationObserver(()=>{ ['fxp','mzc','mzpan','mzhint','mzb'].forEach(id=>{ const el = document.getElementById(id); if(el && !el._mzStop){ el._mzStop = 1; L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el); } }); }).observe($('.mapcard'), {childList:true});
 
+
+/* ---------- Street View rápido ---------- */
+(function(){
+  const ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.2"/><path d="M9.5 21v-6.5H8V10a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4.5h-1.5V21"/></svg>';
+  const ctl = $('.mapctl'), before = $('#mzBtn') || $('#zCharts');
+  const b = document.createElement('button'); b.type='button'; b.id='svBtn'; b.title='Street View: clic en el mapa'; b.setAttribute('aria-label','Abrir Street View en un punto del mapa'); b.innerHTML = ICO;
+  ctl.insertBefore(b, before);
+  let on = false;
+  const card = $('.mapcard');
+  const set = v => { on = v; b.classList.toggle('mz-on', v); card.classList.toggle('svpick', v);
+    let h = $('#svhint'); if(v && !h){ h = document.createElement('div'); h.id='svhint'; h.className='mzhint'; h.innerHTML = '<span><kbd>Clic</kbd> en el mapa o en un EPE para abrir Street View</span><span class="sep">|</span><span><kbd>Esc</kbd> cancelar</span>'; card.appendChild(h); L.DomEvent.disableClickPropagation(h); }
+    if(!v && h) h.remove(); };
+  const heading = (a, t) => { const r = Math.PI/180, y = Math.sin((t[1]-a[1])*r)*Math.cos(t[0]*r), x = Math.cos(a[0]*r)*Math.sin(t[0]*r)-Math.sin(a[0]*r)*Math.cos(t[0]*r)*Math.cos((t[1]-a[1])*r); return Math.round((Math.atan2(y,x)/r+360)%360); };
+  const open = u => window.open(u, '_blank', 'noopener');
+  b.addEventListener('click', ()=>{ if(typeof MZS!=='undefined' && MZS.open) $('#mzBtn').click(); set(!on); });
+  map.on('click', e=>{
+    if(!on) return;
+    const p = map.latLngToContainerPoint(e.latlng); let best = null, bd = 24;
+    filtered.forEach(o=>{ const q = map.latLngToContainerPoint([o.lat,o.lon]), d = Math.hypot(q.x-p.x, q.y-p.y); if(d<bd){ bd=d; best=o; } });
+    if(best) open(svURL(best));
+    else {
+      const ll = [e.latlng.lat, e.latlng.lng]; let near = null, nd = 80;
+      filtered.forEach(o=>{ const d = map.distance(e.latlng, [o.lat,o.lon]); if(d<nd){ nd=d; near=o; } });
+      open('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+ll[0]+','+ll[1]+(near && nd>3 ? '&heading='+heading(ll,[near.lat,near.lon])+'&pitch=12&fov=90' : ''));
+    }
+    set(false);
+  });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && on) set(false); });
+  $('#mzBtn') && $('#mzBtn').addEventListener('click', ()=>{ if(on) set(false); });
+})();
 /* ---------- Inicio ---------- */
 try{ const c = localStorage.getItem('epe.colorBy'); if(c && FIELD_LABELS[c]) state.colorBy = c; }catch(e){}
 byId = new Map(DATA.map(o=>[o.id,o]));
