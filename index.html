@@ -865,6 +865,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .lxp .r .ad{grid-column:2/4;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lxp footer{border-top:1px solid var(--line);padding:7px 12px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
 .lxp footer .btn{margin-left:auto;padding:4px 10px;font-size:12.5px;display:inline-flex;gap:5px;align-items:center}.lxp footer .btn svg{width:14px;height:14px}
+.leaflet-container.hit-ok{cursor:pointer}
 </style>
 <style>
 /* Layout: aplicación institucional de una pantalla — cabecera con menú, franja de indicadores, filtros a la izquierda, mapa con gráficos debajo, ficha fija a la derecha. */
@@ -2546,7 +2547,34 @@ try{ dTab = localStorage.getItem('epe.dtab') || 'info'; }catch(e){}
 $('#lbClose').onclick = ()=>{ $('#lightbox').hidden = true; };
 $('#lightbox').addEventListener('click', e=>{ if(e.target.id==='lightbox') $('#lightbox').hidden = true; });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if(!$('#lightbox').hidden) $('#lightbox').hidden=true; else if(state.sel) closeDetail(); } });
-map.on('click', ()=>{ if(state.sel) closeDetail(); map.closePopup(); });
+/* Selección robusta: si el clic no lo tomó la capa (por ejemplo, otra capa encima), se busca el EPE o la vía más cercana */
+function hitEPE(cp, px){
+  let best=null, bd=px;
+  markers.forEach((m,id)=>{ if(!ptLayer.hasLayer(m)) return; const q = map.latLngToContainerPoint(m.getLatLng()), d = Math.hypot(q.x-cp.x, q.y-cp.y) - (m.getRadius?m.getRadius():0); if(d<bd){ bd=d; best=id; } });
+  return best;
+}
+function hitSVM(cp, px){
+  if(!svmLayer || !map.hasLayer(svmLayer)) return null;
+  let best=null, bd=px;
+  svmLayer.eachLayer(l=>{ if(!l._parts) return; const w=(l.options.weight||2)/2;
+    l._parts.forEach(part=>{ for(let i=1;i<part.length;i++){ const a=map.layerPointToContainerPoint(part[i-1]), b=map.layerPointToContainerPoint(part[i]);
+      const dx=b.x-a.x, dy=b.y-a.y, L2=dx*dx+dy*dy, t=L2?Math.max(0,Math.min(1,((cp.x-a.x)*dx+(cp.y-a.y)*dy)/L2)):0, d=Math.hypot(cp.x-a.x-t*dx, cp.y-a.y-t*dy)-w;
+      if(d<bd){ bd=d; best=l; } } }); });
+  return best;
+}
+const mapBusy = () => { const c = $('.mapcard'); return c.classList.contains('measuring') || c.classList.contains('svpick'); };
+map.on('click', e=>{
+  if(mapBusy()) return;
+  const cp = e.containerPoint, id = hitEPE(cp, 6);
+  if(id){ const o = byId.get(id); if(o){ select(id); return; } }
+  const l = hitSVM(cp, 8);
+  if(l){ L.popup({maxWidth:320}).setLatLng(e.latlng).setContent(viaPopup(l._svm)).openOn(map); return; }
+  if(state.sel) closeDetail(); map.closePopup();
+});
+let hovT = 0;
+map.on('mousemove', e=>{ const now = Date.now(); if(now-hovT<60 || mapBusy()) return; hovT = now;
+  const on = !!(hitEPE(e.containerPoint, 6) || hitSVM(e.containerPoint, 8)); map.getContainer().classList.toggle('hit-ok', on); });
+
 
 /* ---------- Vistas rápidas ---------- */
 $('#zPeru').onclick = ()=>map.flyToBounds(depLayer.getBounds(), {padding:[20,20], duration:.8});
