@@ -672,6 +672,137 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		}
 	}
 
+/* ---------- Filtros verticales sobre el mapa (escritorio) ---------- */
+.fxv{position:absolute;left:12px;top:60px;z-index:660;display:flex;flex-direction:column;gap:6px;width:196px}
+.fxv .fxn{background:rgba(16,33,58,.9);color:#fff;border-radius:9px;padding:6px 10px;text-align:center;font-size:13.5px;box-shadow:var(--shadow-2)}
+.fxv .fxn b{font-size:15px}
+.fxb{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 10px;box-shadow:var(--shadow-2);cursor:pointer;color:var(--ink);font-weight:700;font-size:13.5px;line-height:1.2}
+.fxb>svg{width:16px;height:16px;flex:none;color:var(--muted)}
+.fxb .fxl{flex:1;min-width:0}
+.fxb .fxl small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fxb .fxa{width:14px;height:14px;color:var(--faint);flex:none}
+.fxb:hover{border-color:#b9c6dc}
+.fxb[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow-2)}
+.fxb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.fxb.on>svg,.fxb.on .fxa,.fxb.on .fxl small{color:#dbe6ff}
+.fxb .fxx{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;flex:none}
+.fxb .fxx:hover{background:rgba(255,255,255,.22)}
+.fxb .fxx svg{width:13px;height:13px}
+.fxb .fxbd{background:var(--accent);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;line-height:17px}
+.fxb.on .fxbd{background:#fff;color:var(--accent)}
+.fxclr{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:5px;color:var(--accent);font-weight:700;font-size:13px;cursor:pointer;box-shadow:var(--shadow-2)}
+.fxp{position:absolute;z-index:670;left:216px;width:300px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-2);display:flex;flex-direction:column;font-size:13.5px;color:var(--ink)}
+.fxp header{display:flex;align-items:baseline;gap:8px;padding:11px 14px 6px}
+.fxp header b{font-size:14.5px}
+.fxp header span{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.fxp .fxs{margin:2px 14px 6px;position:relative}
+.fxp .fxs input{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 9px 6px 30px;font-size:13px;background:var(--panel-2)}
+.fxp .fxs svg{position:absolute;left:9px;top:8px;width:14px;height:14px;color:var(--faint)}
+.fxp .fxbody{overflow:auto;padding:0 0 4px;min-height:0}
+.fxp .fxh{padding:8px 14px 3px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.fxo{display:flex;align-items:center;gap:9px;padding:5px 14px;cursor:pointer;width:100%;background:none;border:0;text-align:left;font-size:13.5px;color:var(--ink)}
+.fxo:hover{background:var(--panel-2)}
+.fxo .cb{width:16px;height:16px;border:1.5px solid #b9c6dc;border-radius:4px;display:grid;place-items:center;flex:none;background:#fff}
+.fxo .cb.r{border-radius:50%}
+.fxo.on .cb{background:var(--accent);border-color:var(--accent);color:#fff}
+.fxo .cb svg{width:11px;height:11px}
+.fxo i{width:10px;height:10px;border-radius:50%;flex:none}
+.fxo span{flex:1;min-width:0}
+.fxo em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.fxo.z{opacity:.42;cursor:default}
+.fxo.on{font-weight:700}
+.fxp footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:9px 14px}
+.fxp footer .linkbtn{font-weight:700}
+.fxp footer .btn{padding:6px 14px}
+@media (max-width:860px){.fxv,.fxp{display:none!important}}
+@media (min-width:861px){
+  .main,.main.side-collapsed{grid-template-columns:minmax(0,1fr)!important}
+  .main>.side{display:none!important}
+}
+
+/* ---------- Herramientas de medición ---------- */
+.mapctl button.mz-on,.mapctl button.mz-on:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mzb{position:absolute;z-index:665;left:220px;top:60px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-2);padding:6px 8px;max-width:calc(100% - 290px);flex-wrap:wrap}
+.mzb .mzt{display:flex;gap:4px;flex-wrap:wrap}
+.mzb .mzt button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.mzb .mzt button svg{width:16px;height:16px}
+.mzb .mzt button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.mzb .mzr{display:flex;align-items:center;gap:8px;border-left:1px solid var(--line);padding-left:8px}
+.mzseg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.mzseg button{border:0;background:var(--panel);padding:3px 9px;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.mzseg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.mzlist{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-weight:700;border:1px solid var(--accent);border-radius:7px;padding:4px 9px;background:var(--accent-soft);cursor:pointer;font-size:12.5px;white-space:nowrap}
+.mzlist svg{width:14px;height:14px}
+.mzx{border:0;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}
+.mapcard.measuring .leaflet-overlay-pane,.mapcard.measuring .leaflet-overlay-pane *,.mapcard.measuring .leaflet-marker-pane *{pointer-events:none!important}
+.mapcard.measuring #map{cursor:crosshair}
+.mzhint{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;z-index:665;background:rgba(16,33,58,.93);color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;display:flex;gap:12px;align-items:center;white-space:nowrap;box-shadow:var(--shadow-2);max-width:calc(100% - 24px);overflow:hidden}
+.mzhint kbd{background:rgba(255,255,255,.17);border-radius:4px;padding:0 5px;font:inherit;font-weight:700}
+.mzhint .sep{opacity:.35}
+.mzhint button{border:0;border-radius:7px;padding:4px 10px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink);font-size:12.5px}
+.mzlbl{background:#10213a!important;color:#fff!important;border:0!important;border-radius:6px!important;padding:2px 7px!important;font:600 12.5px var(--f-body)!important;box-shadow:0 2px 6px rgba(0,0,0,.25)!important;white-space:nowrap}
+.mzlbl:before{display:none!important}
+.mzlbl.tot{background:var(--accent)!important;font-size:13.5px!important;padding:3px 9px!important}
+.mzlbl.sv{background:#fff!important;color:#10213a!important;border:1px solid #c9d3e0!important}
+.mzlbl.red{background:var(--bad)!important}
+.mzc{position:absolute;z-index:668;right:60px;top:60px;width:340px;max-height:calc(100% - 72px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-2);padding:12px 14px;font-size:13.5px;color:var(--ink)}
+.mzc h6{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:6px}
+.mzc h6 .mzx{margin-left:auto}
+.mzc .big{font-size:26px;font-weight:700;color:var(--accent);line-height:1.15}
+.mzc dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:8px 0 0}
+.mzc dt{color:var(--muted)}.mzc dd{margin:0;font-weight:600}
+.mzc hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.mzc label{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px}
+.mzc input[type=text],.mzc textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13.5px;background:var(--panel-2);resize:vertical}
+.mzc input[type=text]:focus,.mzc textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:#fff}
+.mzsw{display:flex;gap:7px}
+.mzsw button{width:22px;height:22px;border-radius:50%;border:0;cursor:pointer;padding:0}
+.mzsw button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
+.mzbtns{display:flex;gap:8px;margin-top:12px}
+.mzc>.mzbtns{position:sticky;bottom:-12px;background:var(--panel);padding:8px 0 4px;margin-bottom:-4px}
+.mzbtns button{flex:1;border-radius:8px;padding:7px;font-weight:700;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--ink);font-size:13px}
+.mzbtns .pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mzbtns .dan{color:var(--bad);border-color:#f0b8b1;background:var(--bad-soft)}
+.mzpill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.mzpill.ref{background:#e9edf3;color:#45556b}.mzpill.bad{background:var(--bad-soft);color:var(--bad)}.mzpill.ok{background:var(--ok-soft);color:var(--ok)}.mzpill.warn{background:var(--warn-soft);color:#8a5a00}
+.mzpan{position:absolute;z-index:668;right:60px;top:60px;bottom:12px;width:380px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-2);display:flex;flex-direction:column;font-size:13.5px;color:var(--ink)}
+.mzpan header{padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+.mzpan header h6{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
+.mzpan header h6 .mzx{margin-left:auto}
+.mzpan header p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+.mzf{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.mzf button{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600;color:var(--muted);background:var(--panel);cursor:pointer}
+.mzf button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mzl{flex:1;overflow:auto;padding:4px 8px;min-height:120px}
+.mzi{display:grid;grid-template-columns:30px 1fr auto;gap:4px 8px;align-items:center;padding:8px 6px;border-radius:9px}
+.mzi+.mzi{border-top:1px solid var(--line)}
+.mzi.hid{opacity:.55}
+.mzi .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff}
+.mzi .ic svg{width:17px;height:17px}
+.mzi b{display:block;font-size:13.5px;word-break:break-word}.mzi small{color:var(--muted);font-size:11.5px}
+.mzi .v{font-weight:700;white-space:nowrap}
+.mzi .acts{grid-column:2/4;display:flex;gap:5px;flex-wrap:wrap}
+.mzi .acts button{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:7px;padding:2px 8px;font-size:12px;color:var(--muted);background:var(--panel);cursor:pointer}
+.mzi .acts button svg{width:13px;height:13px}
+.mzi .acts button.del{color:var(--bad);border-color:#f0c4be}
+.mzconf{grid-column:1/4;background:var(--bad-soft);border:1px solid #f0b8b1;border-radius:9px;padding:8px 10px;margin-top:4px;font-size:12.5px;color:#7d1f16}
+.mzconf .mzbtns{margin-top:7px}.mzconf .mzbtns button{padding:4px}
+.mzconf .mzbtns .dd{background:var(--bad);color:#fff;border-color:var(--bad)}
+.mzempty{padding:24px 12px;text-align:center;color:var(--muted)}
+.mzstore{font-size:11px;line-height:1.35;color:var(--muted);padding:6px 12px 6px;display:flex;gap:6px;align-items:flex-start}
+.mzstore svg{width:14px;height:14px;flex:none;margin-top:1px}
+.mzpan footer{border-top:1px solid var(--line);padding:8px 12px;display:flex;gap:6px}
+.mzpan footer button{white-space:nowrap;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-weight:600;font-size:12.5px;display:inline-flex;gap:5px;align-items:center;background:var(--panel);cursor:pointer;color:var(--ink)}
+.mzpan footer button svg{width:14px;height:14px}
+.mzpan footer .dan{color:var(--bad);border-color:#f0c4be;margin-left:auto}
+@media (max-width:860px){
+  .mzb{left:10px;right:10px;top:104px;max-width:none}
+  .mzb .mzt button span{display:none}
+  .mzc,.mzpan{left:10px;right:10px;width:auto;top:auto;bottom:10px;max-height:60%}
+  .mzhint{bottom:12px;font-size:12px}
+  .mzhint .hk{display:none}
+}
+
 </style>
 <style>
 /* Layout: aplicación institucional de una pantalla — cabecera con menú, franja de indicadores, filtros a la izquierda, mapa con gráficos debajo, ficha fija a la derecha. */
@@ -1907,8 +2038,6 @@ function renderKpis(){
     card('emp','', emp, 'Empresas')+
     card('dis','', dis, 'Distritos')+
     card('area','', fmtInt(Math.round(ae))+' <small>m²</small>', 'Área exhibición total')+
-    card('ok','ok', fmtInt(nOk), 'Con registro', 'est', 'CON REGISTRO')+
-    card('warn','warn', fmtInt(nSr), 'Sin código de registro', 'est', 'SIN CÓDIGO DE REGISTRO')+
     card('bad','bad', fmtInt(nChl), 'Centro Histórico', 'chlz', 'DENTRO DEL CENTRO HISTÓRICO');
 }
 
@@ -3653,6 +3782,453 @@ function zonAt(ll){ if(!zonData || !$('#ly-zon').checked) return null; const x=l
 const zonTip = L.tooltip({className:'tip', direction:'top', offset:[0,-8]});
 map.on('mousemove', e=>{ const f = zonAt(e.latlng); if(!f){ if(map.hasLayer(zonTip)) map.removeLayer(zonTip); return; } zonTip.setLatLng(e.latlng).setContent('<b>Zonificación '+esc(f.c)+'</b> · '+esc(title(f.n))+(([f.d,f.o].some(v=>v&&v!=='None'))?'<br><span>'+[f.d&&f.d!=='None'?esc(title(f.d)):'', f.o&&f.o!=='None'?'Ord. '+esc(f.o):''].filter(Boolean).join(' · ')+'</span>':'')); if(!map.hasLayer(zonTip)) zonTip.addTo(map); });
 document.addEventListener('click', e=>{ const b = e.target.closest('[data-zonshow]'); if(!b) return; const o = byId.get(b.dataset.zonshow); $('#ly-zon').checked = true; drawZon(); if(o) map.flyTo([o.lat,o.lon], 17, {duration:.6}); });
+/* ---------- Filtros verticales sobre el mapa ---------- */
+const FXI = {
+  dx:'<rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/>',
+  tip:'<rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M12 15v6M8 21h8"/>',
+  dd:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  emp:'<path d="M4 21V5l8-3 8 3v16M9 21v-5h6v5"/>',
+  con:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
+  chlz:'<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>',
+  more:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'
+};
+const fxSvg = (p, cls) => '<svg'+(cls?' class="'+cls+'"':'')+' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const FX_CHEV = '<path d="m9 6 6 6-6 6"/>', FX_X = '<path d="M6 6l12 12M18 6 6 18"/>', FX_OK = '<path d="m5 12 5 5 9-10"/>';
+const FX_DEF = [['dx','Diagnóstico','set'],['tip','Tipología','set'],['dd','Distrito','one'],['emp','Empresa','one'],['con','Contrato','one'],['chlz','Centro Histórico','set']];
+const FX_MORE = [['car','Característica técnica'],['mat','Material'],['vj','Vía del SVM más cercana'],['est','Estado del registro']];
+let fxOpen = null;
+const fxVal = (k, v) => k==='con' ? v : k==='emp' ? shortEmp(v) : facetLabel(k, v);
+function fxSummary(k){
+  if(state[k] instanceof Set){ const a=[...state[k]]; return !a.length ? '' : a.length<=2 ? a.map(v=>fxVal(k,v)).join(', ') : a.length+' seleccionados'; }
+  return state[k] ? fxVal(k, state[k]) : '';
+}
+const fxMoreN = () => FX_MORE.reduce((t,[k])=>t+state[k].size,0) + (state.via?1:0);
+const fxAny = () => FX_DEF.some(([k])=>fxSummary(k)) || fxMoreN() || state.q;
+function renderFx(){
+  const box = $('#fxv'); if(!box) return;
+  const btn = (k, label) => { const s = fxSummary(k), on = !!s;
+    return '<button type="button" class="fxb'+(on?' on':'')+'" data-fx="'+k+'" aria-expanded="'+(fxOpen===k)+'">'+fxSvg(FXI[k])+'<span class="fxl">'+label+(on?'<small>'+esc(s)+'</small>':'')+'</span>'+
+      (on?'<span class="fxx" data-fxclr="'+k+'" role="button" aria-label="Quitar filtro '+label+'">'+fxSvg(FX_X)+'</span>':fxSvg(FX_CHEV,'fxa'))+'</button>'; };
+  const mn = fxMoreN();
+  box.innerHTML = '<div class="fxn"><b>'+fmtInt(filtered.length)+'</b> EPE'+(filtered.length<DATA.length?' de '+fmtInt(DATA.length):'')+'</div>'+
+    FX_DEF.map(([k,l])=>btn(k,l)).join('')+
+    '<button type="button" class="fxb'+(mn?' on':'')+'" data-fx="more" aria-expanded="'+(fxOpen==='more')+'">'+fxSvg(FXI.more)+'<span class="fxl">Más filtros</span>'+(mn?'<span class="fxbd">'+mn+'</span>':fxSvg(FX_CHEV,'fxa'))+'</button>'+
+    (fxAny()?'<button type="button" class="fxclr" data-fxreset>Limpiar filtros</button>':'');
+  if(fxOpen) renderFxPop();
+}
+function fxRows(k, kind, q){
+  const c = facetCounts(k);
+  let keys = kind==='set' ? domains[k].keys.slice() : Object.keys(DATA.reduce((a,o)=>(a[o[k]]=1,a),{}));
+  keys.sort((a,b)=>((c[b]||0)>0)-((c[a]||0)>0) || (c[b]||0)-(c[a]||0) || String(a).localeCompare(String(b),'es'));
+  if(q){ const n = norm(q); keys = keys.filter(v=>norm(fxVal(k,v)+' '+v).includes(n)); }
+  const dot = v => (k==='dx'||k==='tip'||state.colorBy===k) ? '<i style="background:'+colorOfVal(k,v)+'"></i>' : '';
+  return keys.map(v=>{ const on = kind==='set' ? state[k].has(v) : state[k]===v, n = c[v]||0, z = !n && !on;
+    return '<button type="button" class="fxo'+(on?' on':'')+(z?' z':'')+'" data-fxk="'+k+'" data-fxv="'+esc(v)+'"'+(z?' disabled':'')+'><span class="cb'+(kind==='one'?' r':'')+'">'+(on?fxSvg(FX_OK):'')+'</span>'+dot(v)+'<span>'+esc(fxVal(k,v))+'</span><em>'+fmtInt(n)+'</em></button>'; }).join('') ||
+    '<p class="note" style="padding:6px 14px">Sin coincidencias.</p>';
+}
+function renderFxPop(){
+  let p = $('#fxp'); const k = fxOpen;
+  if(!k){ if(p) p.remove(); return; }
+  const card = $('.mapcard'), b = document.querySelector('#fxv [data-fx="'+k+'"]'); if(!b){ return; }
+  if(!p){ p = document.createElement('div'); p.id='fxp'; p.className='fxp'; card.appendChild(p); }
+  const prevQ = p.dataset.k===k && $('#fxq') ? $('#fxq').value : '', prevScroll = p.dataset.k===k && p.querySelector('.fxbody') ? p.querySelector('.fxbody').scrollTop : 0;
+  p.dataset.k = k;
+  let head, body, search = false;
+  if(k==='more'){
+    head = 'Más filtros';
+    body = FX_MORE.map(([kk,l])=>'<div class="fxh">'+l+'</div>'+fxRows(kk,'set')).join('')+
+      (state.via?'<div class="fxh">Vía</div><button type="button" class="fxo on" data-fxvia="1"><span class="cb">'+fxSvg(FX_OK)+'</span><span>'+esc(title(state.via))+'</span><em>quitar</em></button>':'')+
+      '<div class="fxh">Opciones</div>'+[['dashBbox','Contar solo el área visible del mapa'],['ly-fit','Encuadrar el mapa al filtrar'],['ly-ids','Mostrar códigos de registro (zoom cercano)']].map(([id,l])=>{ const on = $('#'+id) && $('#'+id).checked;
+        return '<button type="button" class="fxo'+(on?' on':'')+'" data-fxopt="'+id+'"><span class="cb">'+(on?fxSvg(FX_OK):'')+'</span><span>'+l+'</span></button>'; }).join('');
+  } else {
+    const d = FX_DEF.find(x=>x[0]===k); head = d[1]; search = d[2]==='one';
+    body = (d[2]==='one' ? '<button type="button" class="fxo'+(state[k]?'':' on')+'" data-fxk="'+k+'" data-fxv=""><span class="cb r">'+(state[k]?'':fxSvg(FX_OK))+'</span><span>'+(k==='emp'?'Todas las empresas':k==='dd'?'Todos los distritos':'Todos los contratos')+'</span></button>' : '') + fxRows(k, d[2], prevQ);
+  }
+  p.innerHTML = '<header><b>'+head+'</b><span>Cantidades según los demás filtros</span></header>'+
+    (search?'<div class="fxs">'+fxSvg('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>')+'<input id="fxq" type="search" placeholder="Buscar '+head.toLowerCase()+'…" value="'+esc(prevQ)+'" autocomplete="off"></div>':'')+
+    '<div class="fxbody">'+body+'</div>'+
+    '<footer><button type="button" class="linkbtn" data-fxclr="'+k+'">Limpiar</button><button type="button" class="btn primary" data-fxgo>Ver '+fmtInt(filtered.length)+' EPE</button></footer>';
+  const cr = card.getBoundingClientRect(), br = b.getBoundingClientRect();
+  const top = Math.max(8, br.top - cr.top), maxH = cr.height - top - 12;
+  p.style.top = top+'px'; p.style.maxHeight = Math.max(220, maxH)+'px';
+  if(maxH < 260){ p.style.top = Math.max(8, cr.height - 272)+'px'; p.style.maxHeight = '260px'; }
+  const bd = p.querySelector('.fxbody'); if(bd) bd.scrollTop = prevScroll;
+}
+function fxClear(k){
+  if(k==='more'){ FX_MORE.forEach(([kk])=>state[kk].clear()); state.via=''; }
+  else if(state[k] instanceof Set) state[k].clear(); else state[k] = '';
+  applyFilters();
+}
+function setupFx(){
+  const card = $('.mapcard'); if(!card || $('#fxv')) return;
+  const box = document.createElement('div'); box.id='fxv'; box.className='fxv'; box.setAttribute('aria-label','Filtros'); card.appendChild(box);
+  card.addEventListener('click', e=>{
+    const clr = e.target.closest('[data-fxclr]'); if(clr){ e.stopPropagation(); fxClear(clr.dataset.fxclr); return; }
+    const rs = e.target.closest('[data-fxreset]'); if(rs){ fxOpen=null; renderFxPop(); $('#resetAll').click(); return; }
+    const b = e.target.closest('[data-fx]'); if(b){ fxOpen = fxOpen===b.dataset.fx ? null : b.dataset.fx; if(typeof mzCloseFor==='function') mzCloseFor('filter'); renderFx(); renderFxPop(); return; }
+    const o = e.target.closest('[data-fxk]'); if(o && !o.disabled){ const k=o.dataset.fxk, v=o.dataset.fxv;
+      if(state[k] instanceof Set){ state[k].has(v) ? state[k].delete(v) : state[k].add(v); } else state[k] = (state[k]===v ? '' : v);
+      applyFilters(); return; }
+    const op = e.target.closest('[data-fxopt]'); if(op){ const cb = $('#'+op.dataset.fxopt); if(cb){ cb.checked = !cb.checked; cb.dispatchEvent(new Event('change',{bubbles:true})); } renderFxPop(); return; }
+    if(e.target.closest('[data-fxvia]')){ state.via=''; applyFilters(); return; }
+    if(e.target.closest('[data-fxgo]')){ fxOpen=null; renderFx(); renderFxPop(); if(filtered.length) fitTo(filtered); return; }
+  });
+  card.addEventListener('input', e=>{ if(e.target.id==='fxq'){ const k=fxOpen, d=FX_DEF.find(x=>x[0]===k); if(!d) return; const bd=$('#fxp .fxbody');
+    bd.innerHTML = '<button type="button" class="fxo'+(state[k]?'':' on')+'" data-fxk="'+k+'" data-fxv=""><span class="cb r">'+(state[k]?'':fxSvg(FX_OK))+'</span><span>'+(k==='emp'?'Todas las empresas':k==='dd'?'Todos los distritos':'Todos los contratos')+'</span></button>'+fxRows(k,d[2],e.target.value); } });
+  document.addEventListener('mousedown', e=>{ if(!fxOpen) return; if(e.target.closest('#fxp') || e.target.closest('#fxv')) return; fxOpen=null; renderFx(); renderFxPop(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && fxOpen){ fxOpen=null; renderFx(); renderFxPop(); } });
+  addEventListener('resize', ()=>{ if(fxOpen) renderFxPop(); });
+}
+setupFx();
+afterFilter.push(renderFx);
+
+/* ---------- Herramientas de medición ---------- */
+const MZ_KEY = 'epe.mediciones.v1';
+const MZ_COL = ['#7b3fe4','#1f4fbf','#0b8f7f','#d9631e','#d63a2c','#10213a'];
+const MZ_I = {
+  ruler:'<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
+  dist:'<circle cx="5" cy="18" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="19" cy="14" r="2"/><path d="m6.2 16.2 4.6-7.4M13.6 8.4l3.9 4.2"/>',
+  area:'<path d="M4 8 10 4l10 5-3 11H6z"/>',
+  rad:'<circle cx="12" cy="12" r="8"/><path d="M12 12h8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>',
+  epe:'<circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/><path d="M8 12h8" stroke-dasharray="2 2"/>',
+  eje:'<path d="M3 20 21 9"/><circle cx="8" cy="5" r="2.5"/><path d="M8 7.5v6" stroke-dasharray="2 2"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>',
+  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff:'<path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.8M6.6 6.6C3.9 8.4 2 12 2 12s4 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/>',
+  pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>', trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', tgt:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/>',
+  dl:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>', ul:'<path d="M12 20V9M7 14l5-5 5 5M4 4h16"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', save:'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>'
+};
+const MZ_T = {dist:'Distancia', area:'Área', rad:'Radio', epe:'Entre EPE', eje:'Al eje de vía'};
+const mzSvg = (k, s) => '<svg viewBox="0 0 24 24"'+(s?' width="'+s+'" height="'+s+'"':'')+' fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+MZ_I[k]+'</svg>';
+const MZS = {open:false, mode:null, pts:[], a:null, b:null, cursor:null, unit:'m', list:[], res:null, edit:null, panel:false, filt:'', conf:null, color:MZ_COL[0]};
+try{ MZS.list = JSON.parse(localStorage.getItem(MZ_KEY)||'[]') || []; }catch(e){ MZS.list = []; }
+try{ const u = localStorage.getItem('epe.mz.unit'); if(u==='km') MZS.unit='km'; }catch(e){}
+const mzStore = () => { try{ localStorage.setItem(MZ_KEY, JSON.stringify(MZS.list)); }catch(e){ toast('No se pudo guardar en este navegador.'); } };
+const mzDrawL = L.layerGroup().addTo(map), mzSavedL = L.layerGroup().addTo(map);
+const mzNum = (n, d) => Number(n).toLocaleString('es-PE', {minimumFractionDigits:d, maximumFractionDigits:d});
+const mzLen = m => MZS.unit==='km' ? mzNum(m/1000, m<10000?3:2)+' km' : mzNum(m, 1)+' m';
+const mzAr = m2 => MZS.unit==='km' ? mzNum(m2/1e6, 4)+' km²' : mzNum(Math.round(m2), 0)+' m²';
+const mzVal = r => r.type==='area' ? mzAr(r.val) : mzLen(r.val);
+const mzLL = p => L.latLng(p[0], p[1]);
+const mzD = (p, q) => map.distance(mzLL(p), mzLL(q));
+const mzMid = (p, q) => [(p[0]+q[0])/2, (p[1]+q[1])/2];
+function mzArea(pts){ const R=6378137, rd=Math.PI/180; let s=0; for(let i=0;i<pts.length;i++){ const p=pts[i], q=pts[(i+1)%pts.length]; s+=(q[1]-p[1])*rd*(2+Math.sin(p[0]*rd)+Math.sin(q[0]*rd)); } return Math.abs(s*R*R/2); }
+const mzPath = pts => pts.reduce((t,p,i)=>i?t+mzD(pts[i-1],p):0,0);
+const mzNow = () => { const d=new Date(), z=n=>String(n).padStart(2,'0'); return z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+' '+z(d.getHours())+':'+z(d.getMinutes()); };
+const mzLbl = (ll, txt, cls) => L.tooltip({permanent:true, direction:'center', className:'mzlbl '+(cls||''), interactive:false}).setLatLng(ll).setContent(txt);
+function mzNearEpe(ll, px){
+  const p = map.latLngToContainerPoint(ll); let best=null, bd=px||24;
+  filtered.forEach(o=>{ const q = map.latLngToContainerPoint([o.lat,o.lon]), d = Math.hypot(q.x-p.x, q.y-p.y); if(d<bd){ bd=d; best=o; } });
+  return best;
+}
+function mzAxis(o){
+  const f = SVM[o.vi]; if(!f || o.vd==null || o.vd>NEAR_M*2) return null;
+  const k = Math.cos(o.lat*Math.PI/180)*111320, K = 110540; let best=null;
+  f.g.forEach(line=>{ for(let i=1;i<line.length;i++){
+    const ax=(line[i-1][0]-o.lon)*k, ay=(line[i-1][1]-o.lat)*K, bx=(line[i][0]-o.lon)*k, by=(line[i][1]-o.lat)*K, dx=bx-ax, dy=by-ay, L2=dx*dx+dy*dy;
+    const t = L2 ? Math.max(0, Math.min(1, -(ax*dx+ay*dy)/L2)) : 0, px=ax+t*dx, py=ay+t*dy, d=Math.hypot(px,py);
+    if(!best || d<best.d) best = {d, ll:[o.lat+py/K, o.lon+px/k]};
+  }});
+  return best ? {pt:best.ll, via:f.n, val:mzD([o.lat,o.lon], best.ll)} : null;
+}
+function mzEpePair(a, b){
+  const d = map.distance([a.lat,a.lon],[b.lat,b.lon]), p = ordPair(a, b, d);
+  return {d, req:p.q && p.q.r, st:p.st, why:p.why||'', via:p.via||''};
+}
+/* --- interfaz --- */
+function mzUI(){
+  const card = $('.mapcard');
+  let tb = $('#mzb');
+  if(!MZS.open){ if(tb) tb.remove(); $('#mzBtn') && $('#mzBtn').classList.remove('mz-on'); card.classList.remove('measuring'); mzHint(); return; }
+  if(!tb){ tb = document.createElement('div'); tb.id='mzb'; tb.className='mzb'; card.appendChild(tb); }
+  $('#mzBtn').classList.add('mz-on');
+  tb.innerHTML = '<div class="mzt">'+Object.keys(MZ_T).map(k=>'<button type="button" data-mzmode="'+k+'" aria-pressed="'+(MZS.mode===k)+'" title="'+MZ_T[k]+'">'+mzSvg(k)+'<span>'+MZ_T[k]+'</span></button>').join('')+'</div>'+
+    '<div class="mzr"><span class="mzseg"><button type="button" data-mzunit="m" aria-pressed="'+(MZS.unit==='m')+'">m</button><button type="button" data-mzunit="km" aria-pressed="'+(MZS.unit==='km')+'">km</button></span>'+
+    '<button type="button" class="mzlist" data-mzpanel>'+mzSvg('list')+'Mis mediciones ('+MZS.list.length+')</button><button type="button" class="mzx" data-mzclose aria-label="Cerrar herramientas de medición">×</button></div>';
+  card.classList.toggle('measuring', !!MZS.mode);
+  mzHint();
+}
+function mzHint(){
+  let h = $('#mzhint'); const m = MZS.mode;
+  if(!MZS.open || !m || MZS.res){ if(h) h.remove(); return; }
+  if(!h){ h = document.createElement('div'); h.id='mzhint'; h.className='mzhint'; $('.mapcard').appendChild(h); }
+  const sep = '<span class="sep hk">|</span>';
+  const T = {
+    dist: '<span><kbd>Clic</kbd> agregar punto</span>'+sep+'<span class="hk"><kbd>Doble clic</kbd> terminar</span>'+sep+'<span class="hk"><kbd>Retroceso</kbd> quitar último</span>'+sep+'<span class="hk"><kbd>Esc</kbd> cancelar</span>'+(MZS.pts.length>1?'<button type="button" data-mzfin>Terminar</button>':''),
+    area: '<span><kbd>Clic</kbd> agregar vértice</span>'+sep+'<span class="hk"><kbd>Doble clic</kbd> cerrar el área</span>'+sep+'<span class="hk"><kbd>Retroceso</kbd> quitar último</span>'+sep+'<span class="hk"><kbd>Esc</kbd> cancelar</span>'+(MZS.pts.length>2?'<button type="button" data-mzfin>Terminar</button>':''),
+    rad: MZS.pts.length ? '<span><kbd>Clic</kbd> fijar el radio</span>'+sep+'<span class="hk"><kbd>Esc</kbd> cancelar</span>' : '<span><kbd>Clic</kbd> en el centro (se «imanta» al EPE más cercano)</span>'+sep+'<span class="hk"><kbd>Esc</kbd> cancelar</span>',
+    epe: MZS.a ? '<span><kbd>Clic</kbd> en el segundo EPE</span>'+sep+'<span class="hk"><kbd>Esc</kbd> cancelar</span>' : '<span><kbd>Clic</kbd> en el primer EPE</span>'+sep+'<span class="hk"><kbd>Esc</kbd> cancelar</span>',
+    eje: '<span><kbd>Clic</kbd> en un EPE para medir su distancia al eje de la vía del SVM</span>'+sep+'<span class="hk"><kbd>Esc</kbd> cancelar</span>'
+  };
+  h.innerHTML = T[m];
+}
+function mzSetMode(m){
+  MZS.mode = MZS.mode===m ? null : m; mzReset(); MZS.res=null; mzCard();
+  if(MZS.mode){ map.doubleClickZoom.disable(); } else map.doubleClickZoom.enable();
+  mzUI();
+}
+function mzReset(){ MZS.pts=[]; MZS.a=null; MZS.b=null; MZS.cursor=null; mzDrawL.clearLayers(); }
+function mzCloseFor(who){
+  if(who==='filter'){ if(MZS.panel){ MZS.panel=false; mzPanel(); } return; }
+  if(fxOpen){ fxOpen=null; renderFx(); renderFxPop(); }
+}
+/* --- dibujo en curso --- */
+function mzDraw(){
+  mzDrawL.clearLayers();
+  const m = MZS.mode, col = '#1f4fbf', pts = MZS.pts.slice(), fin = !!MZS.res;
+  const live = !fin && MZS.cursor ? pts.concat([MZS.cursor]) : pts;
+  const lineOpt = {color:fin?MZS.color:col, weight:4, dashArray:fin?null:'8 7', interactive:false};
+  const vtx = p => L.circleMarker(p, {radius:5, color:'#fff', weight:2, fillColor:fin?MZS.color:col, fillOpacity:1, interactive:false}).addTo(mzDrawL);
+  if(m==='dist' && live.length){
+    L.polyline(live, lineOpt).addTo(mzDrawL); pts.forEach(vtx);
+    for(let i=1;i<live.length;i++) if(live.length>2 || fin) mzLbl(mzMid(live[i-1],live[i]), mzLen(mzD(live[i-1],live[i]))).addTo(mzDrawL);
+    if(live.length>1) L.tooltip({permanent:true, direction:'bottom', offset:[0,14], className:'mzlbl tot', interactive:false}).setLatLng(live[live.length-1]).setContent('Total '+mzLen(mzPath(live))).addTo(mzDrawL);
+  }
+  if(m==='area' && live.length){
+    if(live.length>2) L.polygon(live, Object.assign({}, lineOpt, {fillColor:fin?MZS.color:col, fillOpacity:.15})).addTo(mzDrawL); else L.polyline(live, lineOpt).addTo(mzDrawL);
+    pts.forEach(vtx);
+    if(live.length>2){ const c = L.polygon(live).getBounds().getCenter(); mzLbl(c, 'Área '+mzAr(mzArea(live))+' · perímetro '+mzLen(mzPath(live.concat([live[0]]))), 'tot').addTo(mzDrawL); }
+  }
+  if(m==='rad' && pts.length){
+    const c = pts[0], e = fin ? null : MZS.cursor, r = fin ? MZS.res.val : (e ? mzD(c,e) : 0);
+    if(r>0){ L.circle(c, {radius:r, color:fin?MZS.color:col, weight:3, dashArray:fin?null:'7 6', fillOpacity:.08, interactive:false}).addTo(mzDrawL);
+      if(e) L.polyline([c,e], {color:col, weight:2, dashArray:'4 5', interactive:false}).addTo(mzDrawL);
+      L.tooltip({permanent:true, direction:'bottom', offset:[0,12], className:'mzlbl tot', interactive:false}).setLatLng(e||c).setContent('Radio '+mzLen(r)).addTo(mzDrawL); }
+    vtx(c);
+  }
+  if(m==='epe' && MZS.a){
+    const A=[MZS.a.lat,MZS.a.lon]; L.circleMarker(A,{radius:12,color:'#1f4fbf',weight:3,fill:false,interactive:false}).addTo(mzDrawL);
+    const B = MZS.b ? [MZS.b.lat,MZS.b.lon] : MZS.cursor;
+    if(MZS.b) L.circleMarker(B,{radius:12,color:'#1f4fbf',weight:3,fill:false,interactive:false}).addTo(mzDrawL);
+    if(B){ L.polyline([A,B], {color:fin?MZS.color:'#10213a', weight:4, dashArray:MZS.b?null:'8 7', interactive:false}).addTo(mzDrawL);
+      L.tooltip({permanent:true, direction:'top', offset:[0,-10], className:'mzlbl tot', interactive:false}).setLatLng(mzMid(A,B)).setContent(mzLen(mzD(A,B))+(MZS.b?' entre EPE':'')).addTo(mzDrawL); }
+  }
+  if(m==='eje' && MZS.res && MZS.res.pts){
+    const [A,P] = MZS.res.pts; L.circleMarker(A,{radius:12,color:'#1f4fbf',weight:3,fill:false,interactive:false}).addTo(mzDrawL);
+    L.polyline([A,P], {color:'#d63a2c', weight:3, dashArray:'5 5', interactive:false}).addTo(mzDrawL);
+    L.circleMarker(P,{radius:5,color:'#fff',weight:2,fillColor:'#d63a2c',fillOpacity:1,interactive:false}).addTo(mzDrawL);
+    L.tooltip({permanent:true, direction:'right', offset:[10,0], className:'mzlbl red', interactive:false}).setLatLng(mzMid(A,P)).setContent(mzLen(MZS.res.val)+' al eje de vía').addTo(mzDrawL);
+  }
+}
+function mzClick(ll){
+  if(!MZS.open || !MZS.mode || MZS.res) return;
+  const p = [ll.lat, ll.lng], m = MZS.mode;
+  if(m==='dist' || m==='area'){
+    const last = MZS.pts[MZS.pts.length-1];
+    if(last){ const a = map.latLngToContainerPoint(mzLL(last)), b = map.latLngToContainerPoint(ll); if(Math.hypot(a.x-b.x,a.y-b.y)<5) return; }
+    const o = mzNearEpe(ll, 10); MZS.pts.push(o ? [o.lat,o.lon] : p);
+  } else if(m==='rad'){
+    if(!MZS.pts.length){ const o = mzNearEpe(ll, 22); MZS.pts.push(o?[o.lat,o.lon]:p); MZS.center = o; }
+    else { const r = mzD(MZS.pts[0], p); if(r<0.5) return; mzFinish({type:'rad', pts:[MZS.pts[0]], val:r, center:MZS.center?MZS.center.id:''}); return; }
+  } else if(m==='epe'){
+    const o = mzNearEpe(ll, 26);
+    if(!o){ toast('Haz clic sobre un EPE (punto del mapa).'); return; }
+    if(!MZS.a){ MZS.a = o; }
+    else if(o.id!==MZS.a.id){ MZS.b = o; const r = mzEpePair(MZS.a, o); mzFinish({type:'epe', pts:[[MZS.a.lat,MZS.a.lon],[o.lat,o.lon]], val:r.d, a:MZS.a.id, b:o.id, info:r}); return; }
+  } else if(m==='eje'){
+    const o = mzNearEpe(ll, 26);
+    if(!o){ toast('Haz clic sobre un EPE (punto del mapa).'); return; }
+    const ax = mzAxis(o); if(!ax){ toast('Este EPE no tiene una vía del SVM cercana.'); return; }
+    mzFinish({type:'eje', pts:[[o.lat,o.lon], ax.pt], val:ax.val, a:o.id, via:ax.via});
+    return;
+  }
+  mzDraw(); mzHint();
+}
+function mzFinishDraw(){
+  const m = MZS.mode;
+  if(m==='dist' && MZS.pts.length>1) mzFinish({type:'dist', pts:MZS.pts.slice(), val:mzPath(MZS.pts)});
+  else if(m==='area' && MZS.pts.length>2) mzFinish({type:'area', pts:MZS.pts.slice(), val:mzArea(MZS.pts)});
+}
+function mzFinish(r){
+  MZS.cursor = null; MZS.res = r; MZS.edit = null; MZS.color = MZ_COL[0];
+  if(r.type==='epe' || r.type==='eje') MZS.color = '#10213a';
+  mzDraw(); mzHint(); mzCard();
+}
+map.on('click', e=>{ if(MZS.open && MZS.mode) mzClick(e.latlng); });
+map.on('dblclick', e=>{ if(MZS.open && (MZS.mode==='dist'||MZS.mode==='area') && !MZS.res){ L.DomEvent.stop(e); mzFinishDraw(); } });
+map.on('mousemove', e=>{ if(!MZS.open || !MZS.mode || MZS.res) return;
+  if((MZS.mode==='dist'||MZS.mode==='area') && MZS.pts.length || MZS.mode==='rad' && MZS.pts.length || MZS.mode==='epe' && MZS.a){ MZS.cursor = [e.latlng.lat, e.latlng.lng]; mzDraw(); } });
+document.addEventListener('keydown', e=>{
+  if(!MZS.open) return;
+  const typing = /input|textarea|select/i.test((e.target.tagName||''));
+  if(e.key==='Escape'){ if(MZS.res && !MZS.edit){ mzReset(); MZS.res=null; mzCard(); mzHint(); } else if(MZS.pts.length||MZS.a){ mzReset(); mzHint(); } else if(MZS.panel){ MZS.panel=false; mzPanel(); } }
+  else if(e.key==='Backspace' && !typing && !MZS.res && MZS.pts.length && (MZS.mode==='dist'||MZS.mode==='area')){ e.preventDefault(); MZS.pts.pop(); mzDraw(); mzHint(); }
+  else if(e.key==='Enter' && !typing && !MZS.res){ mzFinishDraw(); }
+});
+/* --- tarjeta de resultado / guardar --- */
+function mzDefName(r){
+  if(r.type==='epe') return r.a+' ↔ '+r.b;
+  if(r.type==='eje') return r.a+' al eje de '+title(r.via||'la vía');
+  if(r.type==='rad') return 'Radio '+mzLen(r.val)+(r.center?' · '+r.center:'');
+  return MZ_T[r.type]+' '+mzVal(r);
+}
+function mzInfoHTML(r){
+  if(r.type==='epe'){
+    const a = byId.get(r.a), b = byId.get(r.b), i = r.info || (a&&b ? mzEpePair(a,b) : {});
+    const ST = {bad:['bad','Mismo separador · bajo el mínimo'], sep:['ref','Otro separador · no se contabiliza'], warn:['warn','Verificar separador'], ok:['ok','Cumple la distancia mínima'], na:['ref','La ordenanza no fija distancia para estas tipologías']};
+    const s = ST[i.st] || ['ref','—'];
+    return '<dl><dt>Desde</dt><dd>'+esc(r.a)+(a?' · '+esc(title(a.tip)):'')+'</dd><dt>Hasta</dt><dd>'+esc(r.b)+(b?' · '+esc(title(b.tip)):'')+'</dd>'+
+      (i.req?'<dt>Mínimo (Ord. 2791)</dt><dd>'+i.req+' m</dd>':'')+'<dt>Resultado</dt><dd><span class="mzpill '+s[0]+'">'+s[1]+'</span></dd></dl>'+
+      (i.why?'<p class="note" style="margin:6px 0 0">'+esc(i.why)+'</p>':'');
+  }
+  if(r.type==='eje') return '<dl><dt>EPE</dt><dd>'+esc(r.a)+'</dd><dt>Vía (SVM)</dt><dd>'+esc(title(r.via||''))+'</dd><dt>Medición</dt><dd>Perpendicular al eje</dd></dl>';
+  if(r.type==='rad'){ const n = DATA.filter(o=>mzD(r.pts[0],[o.lat,o.lon])<=r.val).length; return '<dl><dt>Centro</dt><dd>'+(r.center?esc(r.center):'Punto del mapa')+'</dd><dt>EPE dentro del círculo</dt><dd>'+n+'</dd></dl>'; }
+  if(r.type==='area') return '<dl><dt>Vértices</dt><dd>'+r.pts.length+'</dd><dt>Perímetro</dt><dd>'+mzLen(mzPath(r.pts.concat([r.pts[0]])))+'</dd></dl>';
+  return '<dl><dt>Tramos</dt><dd>'+(r.pts.length-1)+'</dd></dl>';
+}
+function mzCard(){
+  let c = $('#mzc'); const r = MZS.res;
+  if(!r || !MZS.open && !MZS.edit){ if(c) c.remove(); return; }
+  if(MZS.panel){ MZS.panel=false; mzPanel(); }
+  if(!c){ c = document.createElement('div'); c.id='mzc'; c.className='mzc'; $('.mapcard').appendChild(c); }
+  const ed = MZS.edit, name = ed ? ed.name : mzDefName(r), note = ed ? (ed.note||'') : '';
+  c.innerHTML = '<h6>'+mzSvg(r.type,16)+(ed?'Editar medición':MZ_T[r.type])+'<button type="button" class="mzx" data-mzdisc aria-label="Cerrar">×</button></h6>'+
+    '<div class="big">'+mzVal(r)+'</div>'+mzInfoHTML(r)+'<hr>'+
+    '<label for="mzName">Nombre</label><input type="text" id="mzName" maxlength="120" value="'+esc(name)+'">'+
+    '<label>Color</label><div class="mzsw">'+MZ_COL.map(cl=>'<button type="button" data-mzcol="'+cl+'" aria-pressed="'+(cl===MZS.color)+'" style="background:'+cl+'" aria-label="Color"></button>').join('')+'</div>'+
+    '<label for="mzNote">Nota (opcional)</label><textarea id="mzNote" rows="1" maxlength="500">'+esc(note)+'</textarea>'+
+    '<div class="mzbtns"><button type="button" class="pri" data-mzsave>'+mzSvg('save',14)+' Guardar</button>'+
+    (!ed && (r.type==='dist'||r.type==='area')?'<button type="button" data-mzcont>Seguir editando</button>':'')+
+    '<button type="button" class="dan" data-mzdisc>'+(ed?'Cancelar':'Descartar')+'</button></div>';
+  setTimeout(()=>{ const i=$('#mzName'); if(i && !ed){ i.focus(); i.select(); } }, 30);
+}
+function mzSave(){
+  const r = MZS.res; if(!r) return;
+  const name = ($('#mzName').value||'').trim() || mzDefName(r), note = ($('#mzNote').value||'').trim();
+  if(MZS.edit){ const it = MZS.list.find(x=>x.id===MZS.edit.id); if(it){ it.name=name; it.note=note; it.color=MZS.color; } }
+  else MZS.list.unshift({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), type:r.type, name, note, color:MZS.color, pts:r.pts, val:r.val, a:r.a||'', b:r.b||'', via:r.via||'', center:r.center||'', created:mzNow(), vis:true});
+  mzStore(); const wasEdit = !!MZS.edit; MZS.edit=null; MZS.res=null; mzReset(); mzCard(); mzRenderSaved(); mzUI(); mzHint();
+  toast(wasEdit ? 'Medición actualizada.' : 'Medición guardada en «Mis mediciones».');
+  if(wasEdit){ MZS.panel = true; mzPanel(); }
+}
+/* --- mediciones guardadas en el mapa --- */
+function mzRenderSaved(){
+  mzSavedL.clearLayers();
+  MZS.list.forEach(it=>{
+    if(!it.vis || !it.pts || !it.pts.length) return;
+    const c = it.color || MZ_COL[0], o = {color:c, weight:4, interactive:false};
+    const vv = mzVal(it), lab = esc(it.name)+(it.name.includes(vv)?'':' · '+vv);
+    if(it.type==='area'){ L.polygon(it.pts, Object.assign({}, o, {weight:3, fillColor:c, fillOpacity:.15})).addTo(mzSavedL); mzLbl(L.polygon(it.pts).getBounds().getCenter(), lab, 'sv').addTo(mzSavedL); }
+    else if(it.type==='rad'){ L.circle(it.pts[0], {radius:it.val, color:c, weight:3, fillColor:c, fillOpacity:.08, interactive:false}).addTo(mzSavedL);
+      L.circleMarker(it.pts[0], {radius:3, color:c, weight:2, fillColor:'#fff', fillOpacity:1, interactive:false}).addTo(mzSavedL);
+      mzLbl([it.pts[0][0] - it.val/110540, it.pts[0][1]], lab, 'sv').addTo(mzSavedL); }
+    else { L.polyline(it.pts, Object.assign({}, o, it.type==='eje'?{dashArray:'6 5'}:{})).addTo(mzSavedL);
+      it.pts.forEach(p=>L.circleMarker(p, {radius:4, color:'#fff', weight:2, fillColor:c, fillOpacity:1, interactive:false}).addTo(mzSavedL));
+      const mid = it.pts.length===2 ? mzMid(it.pts[0], it.pts[1]) : it.pts[Math.floor(it.pts.length/2)];
+      mzLbl(mid, lab, 'sv').addTo(mzSavedL); }
+  });
+}
+/* --- panel «Mis mediciones» --- */
+function mzPanel(){
+  let p = $('#mzpan');
+  if(!MZS.panel){ if(p) p.remove(); return; }
+  if(MZS.res && !MZS.edit){ mzReset(); MZS.res=null; mzCard(); }
+  if(!p){ p = document.createElement('div'); p.id='mzpan'; p.className='mzpan'; $('.mapcard').appendChild(p); }
+  const L2 = MZS.list.filter(x=>!MZS.filt || x.type===MZS.filt);
+  p.innerHTML = '<header><h6>'+mzSvg('list',17)+'Mis mediciones <span class="mzpill ref">'+MZS.list.length+'</span><button type="button" class="mzx" data-mzpclose aria-label="Cerrar">×</button></h6>'+
+    '<p>Clic en «Ver» para ubicar una medición en el mapa.</p><div class="mzf">'+[['','Todas']].concat(Object.entries(MZ_T)).map(([k,t])=>'<button type="button" data-mzfilt="'+k+'" aria-pressed="'+(MZS.filt===k)+'">'+t+'</button>').join('')+'</div></header>'+
+    '<div class="mzl">'+(L2.length ? L2.map(it=>'<div class="mzi'+(it.vis?'':' hid')+'"><span class="ic" style="background:'+(it.color||MZ_COL[0])+'">'+mzSvg(it.type)+'</span><span><b>'+esc(it.name)+'</b><small>'+esc(it.created||'')+(it.note?' · '+esc(it.note):'')+'</small></span><span class="v">'+mzVal(it)+'</span>'+
+      '<div class="acts"><button type="button" data-mzgo="'+it.id+'">'+mzSvg('tgt')+'Ver</button><button type="button" data-mzvis="'+it.id+'">'+mzSvg(it.vis?'eye':'eyeoff')+(it.vis?'Ocultar':'Mostrar')+'</button><button type="button" data-mzedit="'+it.id+'">'+mzSvg('pen')+'Editar</button><button type="button" class="del" data-mzdel="'+it.id+'">'+mzSvg('trash')+'Borrar</button></div>'+
+      (MZS.conf===it.id?'<div class="mzconf">¿Borrar «'+esc(it.name)+'»? Esta acción no se puede deshacer.<div class="mzbtns"><button type="button" class="dd" data-mzdelok="'+it.id+'">Sí, borrar</button><button type="button" data-mzdelno>Cancelar</button></div></div>':'')+'</div>').join('')
+      : '<div class="mzempty">'+(MZS.list.length?'No hay mediciones de este tipo.':'Aún no hay mediciones guardadas.<br>Elige una herramienta y mide sobre el mapa.')+'</div>')+'</div>'+
+    (MZS.conf==='*'?'<div class="mzconf" style="margin:0 12px 8px">¿Borrar las '+MZS.list.length+' mediciones? Esta acción no se puede deshacer.<div class="mzbtns"><button type="button" class="dd" data-mzdelall>Sí, borrar todas</button><button type="button" data-mzdelno>Cancelar</button></div></div>':'')+
+    '<div class="mzstore">'+mzSvg('info')+'<span>Se guardan automáticamente en este navegador. Para compartirlas o pasarlas a otra computadora, usa <b>Exportar</b> e <b>Importar</b> (KML, se abre también en Google Earth).</span></div>'+
+    '<footer><button type="button" data-mzexp>'+mzSvg('dl')+'Exportar KML</button><button type="button" data-mzimp>'+mzSvg('ul')+'Importar</button>'+(MZS.list.length?'<button type="button" class="dan" data-mzdelask>'+mzSvg('trash')+'Borrar todas</button>':'')+'</footer>';
+}
+/* --- KML --- */
+function mzKmlColor(hex){ const h = (hex||'#7b3fe4').replace('#',''); return 'ff'+h.slice(4,6)+h.slice(2,4)+h.slice(0,2); }
+function mzExport(){
+  if(!MZS.list.length){ toast('No hay mediciones para exportar.'); return; }
+  const x = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const co = pts => pts.map(p=>p[1]+','+p[0]+',0').join(' ');
+  const circ = (c, r) => { const out=[]; for(let i=0;i<=64;i++){ const a=i/64*2*Math.PI, dy=r*Math.cos(a)/110540, dx=r*Math.sin(a)/(111320*Math.cos(c[0]*Math.PI/180)); out.push([c[0]+dy, c[1]+dx]); } return out; };
+  const pm = it => { const geo = it.type==='area' ? '<Polygon><outerBoundaryIs><LinearRing><coordinates>'+co(it.pts.concat([it.pts[0]]))+'</coordinates></LinearRing></outerBoundaryIs></Polygon>'
+      : it.type==='rad' ? '<Polygon><outerBoundaryIs><LinearRing><coordinates>'+co(circ(it.pts[0], it.val))+'</coordinates></LinearRing></outerBoundaryIs></Polygon>'
+      : '<LineString><tessellate>1</tessellate><coordinates>'+co(it.pts)+'</coordinates></LineString>';
+    const ed = {tipo:it.type, valor:it.val, color:it.color, nota:it.note, fecha:it.created, epe_a:it.a, epe_b:it.b, via:it.via, centro:it.type==='rad'?it.pts[0].join(','):'', puntos:JSON.stringify(it.pts)};
+    return '<Placemark><name>'+x(it.name)+'</name><description>'+x(MZ_T[it.type]+': '+mzVal(it)+(it.note?' · '+it.note:''))+'</description>'+
+      '<Style><LineStyle><color>'+mzKmlColor(it.color)+'</color><width>3</width></LineStyle><PolyStyle><color>33'+mzKmlColor(it.color).slice(2)+'</color></PolyStyle></Style>'+
+      '<ExtendedData>'+Object.entries(ed).map(([k,v])=>'<Data name="'+k+'"><value>'+x(v)+'</value></Data>').join('')+'</ExtendedData>'+geo+'</Placemark>'; };
+  const kml = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Mediciones · Visor EPE GPIP</name>'+MZS.list.map(pm).join('')+'</Document></kml>';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([kml], {type:'application/vnd.google-earth.kml+xml'}));
+  const d = new Date(); a.download = 'mediciones_EPE_'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.kml';
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+async function mzImport(file){
+  try{
+    let txt;
+    if(/\.kmz$/i.test(file.name)){ if(!window.JSZip) throw new Error('kmz'); const z = await JSZip.loadAsync(file); const f = Object.values(z.files).find(f=>/\.kml$/i.test(f.name)); if(!f) throw new Error('kml'); txt = await f.async('string'); }
+    else txt = await file.text();
+    const doc = new DOMParser().parseFromString(txt, 'application/xml'); let n = 0;
+    doc.querySelectorAll('Placemark').forEach(pm=>{
+      const data = {}; pm.querySelectorAll('ExtendedData Data').forEach(d=>{ data[d.getAttribute('name')] = (d.querySelector('value')||{}).textContent||''; });
+      const name = ((pm.querySelector('name')||{}).textContent||'').trim();
+      const parse = s => s.trim().split(/\s+/).map(t=>t.split(',').map(Number)).filter(a=>a.length>=2 && !isNaN(a[0]) && !isNaN(a[1])).map(a=>[a[1],a[0]]);
+      let it = null;
+      if(data.tipo && MZ_T[data.tipo]){
+        let pts = null; try{ pts = JSON.parse(data.puntos||'null'); }catch(e){}
+        if(Array.isArray(pts) && pts.length) it = {type:data.tipo, pts, val:+data.valor||0, color:data.color||MZ_COL[0], note:data.nota||'', created:data.fecha||mzNow(), a:data.epe_a||'', b:data.epe_b||'', via:data.via||''};
+      }
+      if(!it){
+        const ls = pm.querySelector('LineString coordinates'), pg = pm.querySelector('Polygon outerBoundaryIs coordinates');
+        if(ls){ const pts = parse(ls.textContent); if(pts.length>1) it = {type:'dist', pts, val:mzPath(pts)}; }
+        else if(pg){ let pts = parse(pg.textContent); if(pts.length>3){ pts = pts.slice(0,-1); it = {type:'area', pts, val:mzArea(pts)}; } }
+        if(it) Object.assign(it, {color:MZ_COL[1], note:'', created:mzNow(), a:'', b:'', via:''});
+      }
+      if(it){ it.id = 'm'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); it.name = name || mzDefName(it); it.vis = true; MZS.list.push(it); n++; }
+    });
+    if(!n){ toast('El archivo no tiene líneas ni áreas para importar.'); return; }
+    mzStore(); mzRenderSaved(); mzUI(); mzPanel(); toast(n+' medición'+(n>1?'es importadas':' importada')+'.');
+  }catch(e){ toast('No se pudo leer el archivo. Usa un KML o KMZ exportado desde el visor o Google Earth.'); }
+}
+/* --- eventos --- */
+function setupMz(){
+  const ctl = $('.mapctl'), before = $('#zCharts');
+  if(ctl && !$('#mzBtn')){ const b = document.createElement('button'); b.type='button'; b.id='mzBtn'; b.title='Medir'; b.setAttribute('aria-label','Herramientas de medición'); b.innerHTML = mzSvg('ruler'); ctl.insertBefore(b, before||null); }
+  const inp = document.createElement('input'); inp.type='file'; inp.accept='.kml,.kmz'; inp.hidden=true; inp.id='mzFile'; document.body.appendChild(inp);
+  inp.addEventListener('change', ()=>{ const f = inp.files[0]; if(f) mzImport(f); inp.value=''; });
+  $('#mzBtn').addEventListener('click', ()=>{
+    MZS.open = !MZS.open;
+    const zc = $('#zCharts');
+    if(MZS.open && zc && zc.getAttribute('aria-pressed')==='true' && innerWidth>860){ MZS.chartsWereOn = true; zc.click(); }
+    if(!MZS.open && MZS.chartsWereOn){ MZS.chartsWereOn = false; if(zc && zc.getAttribute('aria-pressed')!=='true') zc.click(); }
+    if(!MZS.open){ MZS.mode=null; mzReset(); MZS.res=null; MZS.edit=null; MZS.panel=false; mzCard(); mzPanel(); map.doubleClickZoom.enable(); }
+    else mzCloseFor('mz');
+    mzUI();
+  });
+  $('.mapcard').addEventListener('click', e=>{
+    const t = e.target.closest('[data-mzmode],[data-mzunit],[data-mzpanel],[data-mzclose],[data-mzfin],[data-mzcol],[data-mzsave],[data-mzcont],[data-mzdisc],[data-mzpclose],[data-mzfilt],[data-mzgo],[data-mzvis],[data-mzedit],[data-mzdel],[data-mzdelok],[data-mzdelno],[data-mzdelask],[data-mzdelall],[data-mzexp],[data-mzimp]');
+    if(!t) return; const d = t.dataset;
+    if(d.mzmode){ mzCloseFor('mz'); if(MZS.panel){ MZS.panel=false; mzPanel(); } mzSetMode(d.mzmode); }
+    else if(d.mzunit){ MZS.unit = d.mzunit; try{ localStorage.setItem('epe.mz.unit', MZS.unit); }catch(_){} mzUI(); mzDraw(); mzRenderSaved(); if(MZS.res) mzCard(); if(MZS.panel) mzPanel(); }
+    else if('mzpanel' in d){ MZS.panel = !MZS.panel; MZS.conf=null; mzCloseFor('mz'); mzPanel(); }
+    else if('mzclose' in d){ $('#mzBtn').click(); }
+    else if('mzfin' in d){ mzFinishDraw(); }
+    else if(d.mzcol){ MZS.color = d.mzcol; $('#mzc').querySelectorAll('[data-mzcol]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.mzcol===MZS.color)); mzDraw(); }
+    else if('mzsave' in d){ mzSave(); }
+    else if('mzcont' in d){ const r = MZS.res; MZS.res=null; MZS.pts = r.pts.slice(); mzCard(); mzDraw(); mzHint(); }
+    else if('mzdisc' in d){ const ed = MZS.edit; MZS.edit=null; MZS.res=null; mzReset(); mzCard(); mzHint(); if(ed){ MZS.panel=true; mzPanel(); } if(!MZS.open) mzUI(); }
+    else if('mzpclose' in d){ MZS.panel=false; mzPanel(); }
+    else if('mzfilt' in d){ MZS.filt = d.mzfilt; mzPanel(); }
+    else if(d.mzgo){ const it = MZS.list.find(x=>x.id===d.mzgo); if(!it) return; if(!it.vis){ it.vis=true; mzStore(); mzRenderSaved(); mzPanel(); }
+      const b = it.type==='rad' ? L.latLng(it.pts[0]).toBounds(it.val*2.4) : L.latLngBounds(it.pts); map.flyToBounds(b, {padding:[80,80], maxZoom:19, duration:.6}); }
+    else if(d.mzvis){ const it = MZS.list.find(x=>x.id===d.mzvis); if(it){ it.vis = !it.vis; mzStore(); mzRenderSaved(); mzPanel(); } }
+    else if(d.mzedit){ const it = MZS.list.find(x=>x.id===d.mzedit); if(!it) return; MZS.panel=false; mzPanel(); mzReset(); MZS.mode=null; MZS.edit = it; MZS.color = it.color||MZ_COL[0]; MZS.res = {type:it.type, pts:it.pts, val:it.val, a:it.a, b:it.b, via:it.via, center:it.center}; mzUI(); mzCard(); }
+    else if(d.mzdel){ MZS.conf = d.mzdel; mzPanel(); }
+    else if(d.mzdelok){ MZS.list = MZS.list.filter(x=>x.id!==d.mzdelok); MZS.conf=null; mzStore(); mzRenderSaved(); mzUI(); mzPanel(); toast('Medición borrada.'); }
+    else if('mzdelno' in d){ MZS.conf=null; mzPanel(); }
+    else if('mzdelask' in d){ MZS.conf='*'; mzPanel(); }
+    else if('mzdelall' in d){ MZS.list=[]; MZS.conf=null; mzStore(); mzRenderSaved(); mzUI(); mzPanel(); toast('Se borraron todas las mediciones.'); }
+    else if('mzexp' in d){ mzExport(); }
+    else if('mzimp' in d){ $('#mzFile').click(); }
+  });
+  mzRenderSaved();
+}
+setupMz();
+/* Que los paneles flotantes no muevan ni hagan zoom al mapa */
+['fxv','mzb'].forEach(id=>{ const el = document.getElementById(id); if(el){ L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el); } });
+new MutationObserver(()=>{ ['fxp','mzc','mzpan','mzhint','mzb'].forEach(id=>{ const el = document.getElementById(id); if(el && !el._mzStop){ el._mzStop = 1; L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el); } }); }).observe($('.mapcard'), {childList:true});
+
 /* ---------- Inicio ---------- */
 try{ const c = localStorage.getItem('epe.colorBy'); if(c && FIELD_LABELS[c]) state.colorBy = c; }catch(e){}
 byId = new Map(DATA.map(o=>[o.id,o]));
